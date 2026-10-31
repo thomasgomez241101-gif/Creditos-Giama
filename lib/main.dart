@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:math';
@@ -131,7 +133,7 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
       cuotas: [
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
         {'plazo': 18, 'coeficiente': 56.22, 'tna': '0%'},
-        {'plazo': 24, 'coeficiente': 45.80, 'tna': '5.9%'},
+        {'plazo': 24, 'coeficiente': 48.32, 'tna': '9.9%'},
         {'plazo': 36, 'coeficiente': 40.21, 'tna': '18.9%'},
     ]),
     PlanCredito(
@@ -174,24 +176,24 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
       porcentajeTope: 0.80, 
       multiplicadorGastos: 1.13765642775, 
       cuotas: [
-        {'plazo': 12, 'coeficiente': 98.35, 'tna': '21.9%'},
-        {'plazo': 18, 'coeficiente': 74.80, 'tna': '28.9%'},
-        {'plazo': 24, 'coeficiente': 62.92, 'tna': '31.9%'},
-        {'plazo': 36, 'coeficiente': 52.28, 'tna': '35.9%'},
-        {'plazo': 48, 'coeficiente': 47.53, 'tna': '37.9%'},
-        {'plazo': 60, 'coeficiente': 45.75, 'tna': '39.9%'},
+        {'plazo': 12, 'coeficiente': 99.40, 'tna': '23.5%'},
+        {'plazo': 18, 'coeficiente': 75.88, 'tna': '30.5%'},
+        {'plazo': 24, 'coeficiente': 64.03, 'tna': '33.5%'},
+        {'plazo': 36, 'coeficiente': 53.47, 'tna': '37.5%'},
+        {'plazo': 48, 'coeficiente': 48.79, 'tna': '39.5%'},
+        {'plazo': 60, 'coeficiente': 47.09, 'tna': '41.5%'},
     ]),
     PlanCredito(
       nombre: 'TRADICIONAL 15%', 
       porcentajeTope: 0.80, 
       multiplicadorGastos: 1.22174709835, 
       cuotas: [
-        {'plazo': 12, 'coeficiente': 91.87, 'tna': '11.9%'},
-        {'plazo': 18, 'coeficiente': 69.49, 'tna': '20.9%'},
-        {'plazo': 24, 'coeficiente': 58.81, 'tna': '25.9%'},
-        {'plazo': 36, 'coeficiente': 49.35, 'tna': '31.9%'},
-        {'plazo': 48, 'coeficiente': 45.18, 'tna': '34.9%'},
-        {'plazo': 60, 'coeficiente': 42.45, 'tna': '35.9%'},
+        {'plazo': 12, 'coeficiente': 92.90, 'tna': '13.5%'},
+        {'plazo': 18, 'coeficiente': 70.54, 'tna': '22.5%'},
+        {'plazo': 24, 'coeficiente': 59.90, 'tna': '27.5%'},
+        {'plazo': 36, 'coeficiente': 50.52, 'tna': '33.5%'},
+        {'plazo': 48, 'coeficiente': 46.43, 'tna': '36.5%'},
+        {'plazo': 60, 'coeficiente': 43.76, 'tna': '37.5%'},
     ]),
     PlanCredito(
       nombre: 'UVA 10%', 
@@ -273,46 +275,46 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
 
   // CATÁLOGO 0KM
   final List<ModeloFiat> catalogo = [
-    ModeloFiat('MOBI', [VersionFiat('TREEKING 1.0', 30280000)]),
+    ModeloFiat('MOBI', [VersionFiat('TREEKING 1.0', 30440000)]),
     ModeloFiat('ARGO', [
-      VersionFiat('DRIVE 1.3 MT', 35470000),
-      VersionFiat('DRIVE 1.3 CVT', 37730000),
+      VersionFiat('DRIVE 1.3 MT', 36010000),
+      VersionFiat('DRIVE 1.3 CVT', 38300000),
     ]),
     ModeloFiat('600', [VersionFiat('HYBRID 1.2 eDCT', 49340000)]),
     ModeloFiat('CRONOS', [
-      VersionFiat('LIKE 1.3', 36650000),
-      VersionFiat('DRIVE 1.3 DRIVE PLUS', 39210000),
-      VersionFiat('DRIVE 1.3 CVT', 44760000),
-      VersionFiat('PRECISION CVT 1.3', 45270000),
+      VersionFiat('LIKE 1.3', 37790000),
+      VersionFiat('DRIVE 1.3 DRIVE PLUS', 40430000),
+      VersionFiat('DRIVE 1.3 CVT', 46150000),
+      VersionFiat('PRECISION CVT 1.3', 46680000),
     ]),
     ModeloFiat('PULSE', [
-      VersionFiat('DRIVE 1.3 MT', 43920000),
-      VersionFiat('DRIVE 1.3 CVT', 44550000),
-      VersionFiat('AUDACE 1.0 CVT', 47660000),
-      VersionFiat('IMPETUS 1.0 CVT', 49300000),
-      VersionFiat('ABARTH TURBO 270 AT6', 50210000),
+      VersionFiat('DRIVE 1.3 MT', 45240000),
+      VersionFiat('DRIVE 1.3 CVT', 45890000),
+      VersionFiat('AUDACE 1.0 CVT', 49090000),
+      VersionFiat('IMPETUS 1.0 CVT', 50780000),
+      VersionFiat('ABARTH TURBO 270 AT6', 51720000),
     ]),
     ModeloFiat('FASTBACK', [
-      VersionFiat('TURBO 270 AT6', 54250000),
-      VersionFiat('ABARTH TURBO 270 AT6', 55750000),
+      VersionFiat('TURBO 270 AT6', 55880000),
+      VersionFiat('ABARTH TURBO 270 AT6', 57430000),
     ]),
-    ModeloFiat('FIORINO', [VersionFiat('ENDURANCE 1.3', 34510000)]),
+    ModeloFiat('FIORINO', [VersionFiat('ENDURANCE 1.3', 35550000)]),
     ModeloFiat('STRADA', [
-      VersionFiat('FREEDOM CS 1.3 MT', 38180000),
-      VersionFiat('FREEDOM CD 1.3 MT', 44250000),
-      VersionFiat('VOLCANO 1.3 CVT', 47240000),
-      VersionFiat('ULTRA 1.0 CVT', 52750000),
+      VersionFiat('FREEDOM CS 1.3 MT', 39330000),
+      VersionFiat('FREEDOM CD 1.3 MT', 45580000),
+      VersionFiat('VOLCANO 1.3 CVT', 48660000),
+      VersionFiat('ULTRA 1.0 CVT', 54340000),
     ]),
     ModeloFiat('TORO', [
-      VersionFiat('FREEDOM 1.3 T 4X2', 55730000),
-      VersionFiat('VOLCANO 1.3 T 4X2', 61300000),
-      VersionFiat('VOLCANO 2.2 4X4 TD', 64150000),
+      VersionFiat('FREEDOM 1.3 T 4X2', 57410000),
+      VersionFiat('VOLCANO 1.3 T 4X2', 63140000),
+      VersionFiat('VOLCANO 2.2 4X4 TD', 66080000),
     ]),
     ModeloFiat('TITANO', [
-      VersionFiat('ENDURANCE MT 4X4', 59390000),
-      VersionFiat('FREEDOM MT 4X4', 65390000),
-      VersionFiat('FREEDOM PLUS AT 4X4', 69720000),
-      VersionFiat('RANCH AT 4X4', 75270000),
+      VersionFiat('ENDURANCE MT 4X4', 61180000),
+      VersionFiat('FREEDOM MT 4X4', 67360000),
+      VersionFiat('FREEDOM PLUS AT 4X4', 69050000),
+      VersionFiat('RANCH AT 4X4', 72370000),
     ]),
   ];
 
