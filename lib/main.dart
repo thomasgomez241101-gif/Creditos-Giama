@@ -70,7 +70,7 @@ class PlanCredito {
   final double? porcentajeTope;
   final double multiplicadorGastos;
   final List<String>? modelosPermitidos;
-  final List<Map<String, dynamic>> cuotas;
+  final List cuotas;
 
   PlanCredito({
     required this.nombre,
@@ -104,130 +104,141 @@ class PantallaCotizador extends StatefulWidget {
 }
 
 class _PantallaCotizadorState extends State<PantallaCotizador> {
-  // BASE DE DATOS DE PLANES (FIAT CRÉDITO + USADOS 100% OFICIALES)
+  // BASE DE DATOS DE PLANES (FIAT CRÉDITO DIC-2026 + USADOS 100% OFICIALES)
   final List<PlanCredito> planes = [
     PlanCredito(
-      nombre: 'C. FIJA 18M 0% (Apto Taxi, Remís y Apps)', 
-      topeFijo: 18000000, 
-      multiplicadorGastos: 1.15353558657, 
+      nombre: 'C. FIJA 18M 0% (Apto Taxi, Remís y Apps)',
+      topeFijo: 18000000,
+      multiplicadorGastos: 1.15353558657,
       cuotas: [
         {'plazo': 18, 'coeficiente': 56.22, 'tna': '0%'},
         {'plazo': 24, 'coeficiente': 48.95, 'tna': '10.9%'},
         {'plazo': 36, 'coeficiente': 41.58, 'tna': '20.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'C. FIJA 24M 0%', 
-      topeFijo: 24000000, 
-      multiplicadorGastos: 1.15353558657, 
+      nombre: 'C. FIJA 24M 0%',
+      topeFijo: 24000000,
+      multiplicadorGastos: 1.15353558657,
       cuotas: [
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
-        {'plazo': 18, 'coeficiente': 61.76, 'tna': '8.9%'},
-        {'plazo': 24, 'coeficiente': 53.48, 'tna': '17.9%'},
-        {'plazo': 36, 'coeficiente': 45.05, 'tna': '25.9%'},
-    ]),
+        {'plazo': 18, 'coeficiente': 62.40, 'tna': '9.9%'},
+        {'plazo': 24, 'coeficiente': 54.14, 'tna': '18.9%'},
+        {'plazo': 36, 'coeficiente': 45.76, 'tna': '26.9%'},
+      ],
+    ),
     PlanCredito(
-      nombre: 'C. FIJA 28M 0%', 
-      topeFijo: 28000000, 
-      multiplicadorGastos: 1.16986429574, 
+      nombre: 'C. FIJA 28M 0%',
+      topeFijo: 28000000,
+      multiplicadorGastos: 1.16986429574,
       modelosPermitidos: ['CRONOS', 'PULSE', 'FASTBACK', 'TORO'],
       cuotas: [
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
         {'plazo': 18, 'coeficiente': 56.22, 'tna': '0%'},
-        {'plazo': 24, 'coeficiente': 48.32, 'tna': '9.9%'},
-        {'plazo': 36, 'coeficiente': 40.21, 'tna': '18.9%'},
-    ]),
+        {'plazo': 24, 'coeficiente': 50.23, 'tna': '12.9%'},
+        {'plazo': 36, 'coeficiente': 40.89, 'tna': '19.9%'},
+      ],
+    ),
     PlanCredito(
-      nombre: 'UVA 30M 0%', 
-      topeFijo: 30000000, 
-      multiplicadorGastos: 1.16986429574, 
+      nombre: 'UVA 30M 0%',
+      topeFijo: 30000000,
+      multiplicadorGastos: 1.16986429574,
       cuotas: [
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
         {'plazo': 18, 'coeficiente': 56.22, 'tna': '0%'},
         {'plazo': 24, 'coeficiente': 42.17, 'tna': '0%'},
-        {'plazo': 36, 'coeficiente': 28.11, 'tna': '0%'},
+        {'plazo': 36, 'coeficiente': 29.87, 'tna': '2.9%'},
         {'plazo': 48, 'coeficiente': 24.71, 'tna': '5.9%'},
         {'plazo': 60, 'coeficiente': 23.11, 'tna': '9.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'C. FIJA TITANO 35M', 
-      topeFijo: 35000000, 
-      multiplicadorGastos: 1.137656427, 
+      nombre: 'C. FIJA TITANO 35M',
+      topeFijo: 35000000,
+      multiplicadorGastos: 1.137656427,
       modelosPermitidos: ['TITANO'],
       cuotas: [
-        {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
-        {'plazo': 18, 'coeficiente': 64.95, 'tna': '13.9%'},
-        {'plazo': 24, 'coeficiente': 56.13, 'tna': '21.9%'},
-        {'plazo': 36, 'coeficiente': 47.18, 'tna': '28.9%'},
-        {'plazo': 48, 'coeficiente': 42.88, 'tna': '31.9%'},
+        {'plazo': 12, 'coeficiente': 86.15, 'tna': '2.9%'},
+        {'plazo': 18, 'coeficiente': 66.24, 'tna': '15.9%'},
+        {'plazo': 24, 'coeficiente': 56.79, 'tna': '22.9%'},
+        {'plazo': 36, 'coeficiente': 47.90, 'tna': '29.9%'},
+        {'plazo': 48, 'coeficiente': 43.64, 'tna': '32.9%'},
         {'plazo': 60, 'coeficiente': 41.64, 'tna': '34.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'UVA TITANO 15M', 
-      topeFijo: 15000000, 
-      multiplicadorGastos: 1.1376564, 
+      nombre: 'UVA TITANO 15M',
+      topeFijo: 15000000,
+      multiplicadorGastos: 1.1376564,
       modelosPermitidos: ['TITANO'],
       cuotas: [
         {'plazo': 18, 'coeficiente': 59.88, 'tna': '5.9%'},
         {'plazo': 24, 'coeficiente': 52.17, 'tna': '15.9%'},
         {'plazo': 36, 'coeficiente': 43.65, 'tna': '23.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'TRADICIONAL 10%', 
-      porcentajeTope: 0.80, 
-      multiplicadorGastos: 1.13765642775, 
+      nombre: 'TRADICIONAL 10%',
+      porcentajeTope: 0.80,
+      multiplicadorGastos: 1.13765642775,
       cuotas: [
-        {'plazo': 12, 'coeficiente': 99.40, 'tna': '23.5%'},
-        {'plazo': 18, 'coeficiente': 75.88, 'tna': '30.5%'},
-        {'plazo': 24, 'coeficiente': 64.03, 'tna': '33.5%'},
-        {'plazo': 36, 'coeficiente': 53.47, 'tna': '37.5%'},
-        {'plazo': 48, 'coeficiente': 48.79, 'tna': '39.5%'},
-        {'plazo': 60, 'coeficiente': 47.09, 'tna': '41.5%'},
-    ]),
+        {'plazo': 12, 'coeficiente': 100.98, 'tna': '25.9%'},
+        {'plazo': 18, 'coeficiente': 77.50, 'tna': '32.9%'},
+        {'plazo': 24, 'coeficiente': 65.71, 'tna': '35.9%'},
+        {'plazo': 36, 'coeficiente': 55.28, 'tna': '39.9%'},
+        {'plazo': 48, 'coeficiente': 50.71, 'tna': '41.9%'},
+        {'plazo': 60, 'coeficiente': 49.13, 'tna': '43.9%'},
+      ],
+    ),
     PlanCredito(
-      nombre: 'TRADICIONAL 15%', 
-      porcentajeTope: 0.80, 
-      multiplicadorGastos: 1.22174709835, 
+      nombre: 'TRADICIONAL 15%',
+      porcentajeTope: 0.80,
+      multiplicadorGastos: 1.22174709835,
       cuotas: [
-        {'plazo': 12, 'coeficiente': 92.90, 'tna': '13.5%'},
-        {'plazo': 18, 'coeficiente': 70.54, 'tna': '22.5%'},
-        {'plazo': 24, 'coeficiente': 59.90, 'tna': '27.5%'},
-        {'plazo': 36, 'coeficiente': 50.52, 'tna': '33.5%'},
-        {'plazo': 48, 'coeficiente': 46.43, 'tna': '36.5%'},
-        {'plazo': 60, 'coeficiente': 43.76, 'tna': '37.5%'},
-    ]),
+        {'plazo': 12, 'coeficiente': 94.44, 'tna': '15.9%'},
+        {'plazo': 18, 'coeficiente': 72.13, 'tna': '24.9%'},
+        {'plazo': 24, 'coeficiente': 61.54, 'tna': '29.9%'},
+        {'plazo': 36, 'coeficiente': 52.28, 'tna': '35.9%'},
+        {'plazo': 48, 'coeficiente': 48.32, 'tna': '38.9%'},
+        {'plazo': 60, 'coeficiente': 45.75, 'tna': '39.9%'},
+      ],
+    ),
     PlanCredito(
-      nombre: 'UVA 10%', 
-      porcentajeTope: 0.70, 
-      multiplicadorGastos: 1.13765642775, 
+      nombre: 'UVA 10%',
+      porcentajeTope: 0.70,
+      multiplicadorGastos: 1.13765642775,
       cuotas: [
         {'plazo': 12, 'coeficiente': 87.41, 'tna': '4.9%'},
-        {'plazo': 24, 'coeficiente': 50.23, 'tna': '12.9%'},
-        {'plazo': 36, 'coeficiente': 38.20, 'tna': '15.9%'},
+        {'plazo': 24, 'coeficiente': 50.88, 'tna': '13.9%'},
+        {'plazo': 36, 'coeficiente': 38.87, 'tna': '16.9%'},
         {'plazo': 48, 'coeficiente': 32.67, 'tna': '17.9%'},
         {'plazo': 60, 'coeficiente': 28.64, 'tna': '17.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'UVA 15%', 
-      porcentajeTope: 0.70, 
-      multiplicadorGastos: 1.22174709835, 
+      nombre: 'UVA 15%',
+      porcentajeTope: 0.70,
+      multiplicadorGastos: 1.22174709835,
       cuotas: [
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
-        {'plazo': 24, 'coeficiente': 46.43, 'tna': '6.9%'},
-        {'plazo': 36, 'coeficiente': 36.22, 'tna': '12.9%'},
+        {'plazo': 24, 'coeficiente': 47.68, 'tna': '8.9%'},
+        {'plazo': 36, 'coeficiente': 37.53, 'tna': '14.9%'},
         {'plazo': 48, 'coeficiente': 31.29, 'tna': '15.9%'},
         {'plazo': 60, 'coeficiente': 27.92, 'tna': '16.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
-      nombre: 'UVA STANDARD', 
-      porcentajeTope: 0.70, 
-      multiplicadorGastos: 1.0, 
+      nombre: 'UVA STANDARD',
+      porcentajeTope: 0.70,
+      multiplicadorGastos: 1.0,
       cuotas: [
-        {'plazo': 12, 'coeficiente': 99.66, 'tna': '23.9%'},
-        {'plazo': 24, 'coeficiente': 57.46, 'tna': '23.9%'},
-        {'plazo': 36, 'coeficiente': 43.65, 'tna': '23.9%'},
-        {'plazo': 48, 'coeficiente': 36.93, 'tna': '23.9%'},
-        {'plazo': 60, 'coeficiente': 33.04, 'tna': '23.9%'},
-    ]),
+        {'plazo': 12, 'coeficiente': 100.32, 'tna': '24.9%'},
+        {'plazo': 24, 'coeficiente': 58.14, 'tna': '24.9%'},
+        {'plazo': 36, 'coeficiente': 44.35, 'tna': '24.9%'},
+        {'plazo': 48, 'coeficiente': 37.66, 'tna': '24.9%'},
+        {'plazo': 60, 'coeficiente': 33.79, 'tna': '24.9%'},
+      ],
+    ),
     // --- PLANES DE USADOS (EXACTOS SEGÚN EXCEL OFICIAL) ---
     PlanCredito(
       nombre: 'USADO CTA FIJA 10M',
@@ -238,7 +249,8 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
         {'plazo': 18, 'coeficiente': 64.31, 'tna': '12.9%'},
         {'plazo': 24, 'coeficiente': 56.79, 'tna': '22.9%'},
         {'plazo': 36, 'coeficiente': 47.90, 'tna': '29.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
       nombre: 'USADO UVA 15M',
       topeFijo: 15000000,
@@ -247,7 +259,8 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
         {'plazo': 12, 'coeficiente': 84.33, 'tna': '0%'},
         {'plazo': 24, 'coeficiente': 46.43, 'tna': '6.9%'},
         {'plazo': 36, 'coeficiente': 34.27, 'tna': '9.9%'},
-    ]),
+      ],
+    ),
     PlanCredito(
       nombre: 'USADO FIJA TRADICIONAL',
       porcentajeTope: 0.70,
@@ -259,7 +272,8 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
         {'plazo': 36, 'coeficiente': 54.22, 'tna': '38.5%'},
         {'plazo': 48, 'coeficiente': 48.79, 'tna': '39.5%'},
         {'plazo': 60, 'coeficiente': 47.09, 'tna': '41.5%'},
-    ]),
+      ],
+    ),
     PlanCredito(
       nombre: 'USADO UVA TRADICIONAL',
       porcentajeTope: 0.70,
@@ -270,7 +284,8 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
         {'plazo': 36, 'coeficiente': 38.87, 'tna': '16.9%'},
         {'plazo': 48, 'coeficiente': 33.37, 'tna': '18.9%'},
         {'plazo': 60, 'coeficiente': 29.35, 'tna': '18.9%'},
-    ]),
+      ],
+    ),
   ];
 
   // CATÁLOGO 0KM
@@ -385,7 +400,7 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
 
   void _calcular() {
     precioVentaAuto = _parseInput(_precioController.text);
-    
+
     double gastos;
 
     if (esPlanUsado) {
@@ -410,14 +425,14 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
     setState(() {
       saldoAFinanciar = (precioVentaAuto + gastos) - (usado + efectivo);
       if (saldoAFinanciar < 0) saldoAFinanciar = 0;
-      
+
       totalASolicitar = saldoAFinanciar * planSeleccionado.multiplicadorGastos;
       gastosPrenda = totalASolicitar - saldoAFinanciar;
 
       double valorListaReferencia = esPlanUsado ? precioVentaAuto : versionSeleccionada.precioLista;
-      
-      double porcentajeAplicable = planSeleccionado.porcentajeTope ?? 0.80; 
-      
+
+      double porcentajeAplicable = planSeleccionado.porcentajeTope ?? 0.80;
+
       if (esPlanUsado && (planSeleccionado.nombre.contains('TRADICIONAL'))) {
         int anioInt = int.tryParse(anioSeleccionadoUsado) ?? 2024;
         if (anioInt < 2021) {
@@ -451,7 +466,7 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
 
     bool esUsadoPdf = esPlanUsado;
     String nombreUsadoTexto = _usadoNombreController.text.trim().isEmpty ? 'VEHÍCULO USADO' : _usadoNombreController.text.trim().toUpperCase();
-    String nombreVehiculoPdf = esUsadoPdf 
+    String nombreVehiculoPdf = esUsadoPdf
         ? '$nombreUsadoTexto ($anioSeleccionadoUsado)'
         : '${modeloSeleccionado.nombre} - ${versionSeleccionada.nombre}';
 
@@ -665,7 +680,7 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
 
     bool excedeTope = totalASolicitar > topeRealCalculado && topeRealCalculado > 0;
     double diferenciaFavor = topeRealCalculado - totalASolicitar;
-    
+
     double porcentajeAplicable = planSeleccionado.porcentajeTope ?? 0.80;
     if (usadoActual && planSeleccionado.nombre.contains('TRADICIONAL')) {
       int anioInt = int.tryParse(anioSeleccionadoUsado) ?? 2024;
@@ -738,19 +753,19 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
                 }).toList(),
                 onChanged: (PlanCredito? nuevoPlan) {
                   if (nuevoPlan != null) {
-                    setState(() { 
-                      planSeleccionado = nuevoPlan; 
+                    setState(() {
+                      planSeleccionado = nuevoPlan;
                       if (!modelosVisibles.contains(modeloSeleccionado)) {
                         modeloSeleccionado = modelosVisibles.first;
                         versionSeleccionada = modeloSeleccionado.versiones.first;
                       }
-                      _calcular(); 
+                      _calcular();
                     });
                   }
                 },
               ),
             ),
-            
+
             if (esAptoTaxiRemis) ...[
               const SizedBox(height: 12),
               Container(
@@ -857,10 +872,10 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
                             }).toList(),
                             onChanged: (ModeloFiat? nuevoModelo) {
                               if (nuevoModelo != null) {
-                                setState(() { 
-                                  modeloSeleccionado = nuevoModelo; 
+                                setState(() {
+                                  modeloSeleccionado = nuevoModelo;
                                   versionSeleccionada = nuevoModelo.versiones.first;
-                                  _calcular(); 
+                                  _calcular();
                                 });
                               }
                             },
@@ -898,7 +913,10 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
                             }).toList(),
                             onChanged: (VersionFiat? nuevaVersion) {
                               if (nuevaVersion != null) {
-                                setState(() { versionSeleccionada = nuevaVersion; _calcular(); });
+                                setState(() {
+                                  versionSeleccionada = nuevaVersion;
+                                  _calcular();
+                                });
                               }
                             },
                           ),
@@ -921,8 +939,8 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
                 children: [
                   _buildCompactInput('Precio Venta Pactado', _precioController),
                   _buildCompactInput(
-                    usadoActual ? 'Transferencia' : 'Gastos (Flete/Pat.)', 
-                    _gastosController, 
+                    usadoActual ? 'Transferencia' : 'Gastos (Flete/Pat.)',
+                    _gastosController,
                     readOnly: usadoActual,
                   ),
                   _buildCompactInput('Toma de Usado', _usadoController),
@@ -996,13 +1014,13 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
                 Text(formatoMoneda(gastosPrenda), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.black87)),
               ],
             ),
-            
+
             const SizedBox(height: 16),
-            
+
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1A), 
+                color: const Color(0xFF1A1A1A),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Row(
@@ -1021,14 +1039,14 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
             Column(
               children: planSeleccionado.cuotas.map((cuota) {
                 final valorCuota = totalASolicitar * (cuota['coeficiente'] / 1000);
-                
+
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: Colors.grey.shade300, width: 1), 
+                    border: Border.all(color: Colors.grey.shade300, width: 1),
                     boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 4, offset: const Offset(0, 2))],
                   ),
                   child: Column(
