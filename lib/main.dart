@@ -288,48 +288,48 @@ class _PantallaCotizadorState extends State<PantallaCotizador> {
     ),
   ];
 
-  // CATÁLOGO 0KM
+  // CATÁLOGO 0KM (LISTA DE PRECIOS DICIEMBRE 2026)
   final List<ModeloFiat> catalogo = [
-    ModeloFiat('MOBI', [VersionFiat('TREEKING 1.0', 30440000)]),
+    ModeloFiat('MOBI', [VersionFiat('TREEKING 1.0', 31540000)]),
     ModeloFiat('ARGO', [
-      VersionFiat('DRIVE 1.3 MT', 36010000),
-      VersionFiat('DRIVE 1.3 CVT', 38300000),
+      VersionFiat('DRIVE 1.3 MT', 38570000),
+      VersionFiat('DRIVE 1.3 CVT', 40220000),
     ]),
     ModeloFiat('600', [VersionFiat('HYBRID 1.2 eDCT', 49340000)]),
     ModeloFiat('CRONOS', [
-      VersionFiat('LIKE 1.3', 37790000),
-      VersionFiat('DRIVE 1.3 DRIVE PLUS', 40430000),
-      VersionFiat('DRIVE 1.3 CVT', 46150000),
-      VersionFiat('PRECISION CVT 1.3', 46680000),
+      VersionFiat('LIKE 1.3', 40400000),
+      VersionFiat('DRIVE 1.3 DRIVE PLUS', 42460000),
+      VersionFiat('DRIVE 1.3 CVT', 48460000),
+      VersionFiat('PRECISION CVT 1.3', 49020000),
     ]),
     ModeloFiat('PULSE', [
-      VersionFiat('DRIVE 1.3 MT', 45240000),
-      VersionFiat('DRIVE 1.3 CVT', 45890000),
-      VersionFiat('AUDACE 1.0 CVT', 49090000),
-      VersionFiat('IMPETUS 1.0 CVT', 50780000),
-      VersionFiat('ABARTH TURBO 270 AT6', 51720000),
+      VersionFiat('DRIVE 1.3 MT', 48460000),
+      VersionFiat('DRIVE 1.3 CVT', 49150000),
+      VersionFiat('AUDACE 1.0 CVT', 51550000),
+      VersionFiat('IMPETUS 1.0 CVT', 53320000),
+      VersionFiat('ABARTH TURBO 270 AT6', 54310000),
     ]),
     ModeloFiat('FASTBACK', [
-      VersionFiat('TURBO 270 AT6', 55880000),
-      VersionFiat('ABARTH TURBO 270 AT6', 57430000),
+      VersionFiat('TURBO 270 AT6', 59850000),
+      VersionFiat('ABARTH TURBO 270 AT6', 60310000),
     ]),
-    ModeloFiat('FIORINO', [VersionFiat('ENDURANCE 1.3', 35550000)]),
+    ModeloFiat('FIORINO', [VersionFiat('ENDURANCE 1.3', 38040000)]),
     ModeloFiat('STRADA', [
-      VersionFiat('FREEDOM CS 1.3 MT', 39330000),
-      VersionFiat('FREEDOM CD 1.3 MT', 45580000),
-      VersionFiat('VOLCANO 1.3 CVT', 48660000),
-      VersionFiat('ULTRA 1.0 CVT', 54340000),
+      VersionFiat('FREEDOM CS 1.3 MT', 41300000),
+      VersionFiat('FREEDOM CD 1.3 MT', 48820000),
+      VersionFiat('VOLCANO 1.3 CVT', 51100000),
+      VersionFiat('ULTRA 1.0 CVT', 57060000),
     ]),
     ModeloFiat('TORO', [
-      VersionFiat('FREEDOM 1.3 T 4X2', 57410000),
-      VersionFiat('VOLCANO 1.3 T 4X2', 63140000),
-      VersionFiat('VOLCANO 2.2 4X4 TD', 66080000),
+      VersionFiat('FREEDOM 1.3 T 4X2', 61430000),
+      VersionFiat('VOLCANO 1.3 T 4X2', 66300000),
+      VersionFiat('VOLCANO 2.2 4X4 TD', 69390000),
     ]),
     ModeloFiat('TITANO', [
-      VersionFiat('ENDURANCE MT 4X4', 61180000),
-      VersionFiat('FREEDOM MT 4X4', 67360000),
-      VersionFiat('FREEDOM PLUS AT 4X4', 69050000),
-      VersionFiat('RANCH AT 4X4', 72370000),
+      VersionFiat('ENDURANCE MT 4X4', 65470000),
+      VersionFiat('FREEDOM MT 4X4', 72080000),
+      VersionFiat('FREEDOM PLUS AT 4X4', 72510000),
+      VersionFiat('RANCH AT 4X4', 75990000),
     ]),
   ];
 
